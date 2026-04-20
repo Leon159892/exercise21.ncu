@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 佈局練習 - 帶有箭頭的捲軸</title>
+    <style>
+        /* 基礎版面設定 */
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #f4f5f9;
+            display: flex;
+            justify-content: center;
+            padding: 50px;
+            margin: 0;
+        }
+
+        /* 外部容器 */
+        .container {
+            background-color: #ffffff;
+            width: 700px;
+            padding: 30px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+            line-height: 1.8;
+            font-size: 19px;
+            color: #333;
+        }
+
+        /* 右側浮動區塊 (綠框) */
+        .float-div {
+            float: right;
+            width: 150px;
+            height: 180px;
+            overflow-y: scroll; /* 允許垂直滾動 */
+            border: 3px solid #6b9e38;
+            margin-left: 20px;
+            margin-bottom: 10px;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #fff;
+            box-sizing: border-box;
+        }
+
+        /* =======================================
+           自訂捲軸樣式 (包含上下箭頭按鈕)
+           ======================================= */
+        /* 1. 捲軸整體寬度 */
+        .float-div::-webkit-scrollbar {
+            width: 16px; /* 稍微加寬一點，讓箭頭更好按 */
+        }
+        
+        /* 2. 捲軸軌道 */
+        .float-div::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-left: 1px solid #e0e0e0; /* 加一條淡淡的左邊界線 */
+        }
+        
+        /* 3. 捲軸拉桿 */
+        .float-div::-webkit-scrollbar-thumb {
+            background: #aaa;    
+            border: 3px solid #f1f1f1; /* 邊框顏色與軌道相同，製造內縮效果 */
+            border-radius: 8px;
+        }
+
+        .float-div::-webkit-scrollbar-thumb:hover {
+            background: #888;    
+        }
+
+        /* 4. 捲軸上下按鈕的通用設定 */
+        .float-div::-webkit-scrollbar-button:single-button {
+            background-color: #f1f1f1;
+            display: block;
+            height: 16px;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 10px; /* 箭頭圖示的大小 */
+        }
+
+        /* 5. 向上箭頭按鈕 (使用 SVG 圖形) */
+        .float-div::-webkit-scrollbar-button:single-button:vertical:decrement {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555'><path d='M7 14l5-5 5 5z'/></svg>");
+        }
+
+        /* 6. 向下箭頭按鈕 (使用 SVG 圖形) */
+        .float-div::-webkit-scrollbar-button:single-button:vertical:increment {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23555'><path d='M7 10l5 5 5-5z'/></svg>");
+        }
+
+        /* 7. 箭頭按鈕 Hover 效果 */
+        .float-div::-webkit-scrollbar-button:single-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* 行內區塊設定 */
+        .inline-block-highlight {
+            display: inline-block;
+            background-color: #ffff00;
+            border: 1px solid #0000ff;
+            padding: 0 5px;
+            margin: 0 2px;
+        }
+
+        /* 內文排版 */
+        .sonnet-text {
+            margin: 0;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="float-div">
+            A float div with overflow auto. A float div with overflow auto. This is more text to demonstrate the scrolling capability of this specific box. Let's add more text to make sure the scrollbar works beautifully.
+        </div>
+        
+        <p class="sonnet-text">
+            (Just long sentence.) Let me not to the marriage of true minds Admit impediments. 
+            <span class="inline-block-highlight">Love</span> is not love Which alters when it alteration finds, Or bends with the remover to remove: O, no! it is an ever-fix`ed mark, That looks on tempests and is never shaken; It is the star to every wand'ring bark, Whose worth's unknown, although his heighth be taken. 
+            <span class="inline-block-highlight">Love's</span> not Time's fool, though rosy lips and cheeks Within his bending sickle's compass come; 
+            <span class="inline-block-highlight">Love</span> alters not with his brief hours and weeks, But bears it out even to the edge of doom: If this be error and upon me proved, I never writ, nor no man ever loved.
+        </p>
+    </div>
+
+</body>
+</html>
